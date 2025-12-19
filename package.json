@@ -1,0 +1,23 @@
+{
+"name":"src",
+"version":"1.0.0",
+"description":"",
+"main":"index.js",
+"scripts": {
+  "start":"node --watch src/app.mjs"
+  },
+  "keywords":[],
+  "author":"",
+  "license":"ISC",
+  "type":"module",
+  
+"dependencies": {
+  "dotenv":"^17.2.3",
+  "ejs":"^3.1.10",
+  "express":"^5.2.1",
+  "express-ejs-layouts":"^2.5.1",
+  "express-validator":"^7.3.1",
+  "method-override":"^3.0.0",
+  "mongoose":"^9.0.1"
+  }
+}

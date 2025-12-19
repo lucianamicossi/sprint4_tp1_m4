@@ -1,0 +1,75 @@
+
+  <section class="heroes-list">
+
+  <h1>Listado de Superhéroes</h1>
+
+  <ul class="lista-cards">
+    <% heroes.forEach(hero => { %>
+      <li class="card-hero">
+
+        <h2><%= hero.nombreSuperHeroe %></h2>
+
+        <p><strong>Nombre real:</strong>
+          <%= hero.nombreReal %>
+        </p>
+
+        <p><strong>Edad:</strong>
+          <%= hero.edad %> años
+        </p>
+
+        <p><strong>Planeta:</strong>
+          <%= hero.planetaOrigen %>
+        </p>
+
+        <p><strong>Debilidad:</strong>
+          <%= hero.debilidad %>
+        </p>
+
+        <p><strong>Poderes:</strong>
+          <%= hero.poderes && hero.poderes.length > 0
+          ? hero.poderes.join(', ')
+          : 'Sin poderes' %>
+        </p>
+
+        <p><strong>Aliados:</strong>
+          <%= hero.aliados && hero.aliados.length > 0
+          ? hero.aliados.join(', ')
+          : 'Sin aliados' %>
+        </p>
+
+        <p><strong>Enemigos:</strong>
+          <%= hero.enemigos && hero.enemigos.length > 0
+          ? hero.enemigos.join(', ')
+          : 'Sin enemigos' %>
+        </p>
+
+        <p><strong>Creador:</strong>
+          <%= hero.creador %>
+        </p>
+
+        <div class="acciones">
+
+          <button
+            type="button"
+            class="btn-editar"
+            onclick="window.location.href='/api/heroes/<%= hero._id %>/editar'">
+            Editar
+          </button>
+
+          <form
+            action="/api/heroes/eliminar/<%= hero._id %>?_method=DELETE"
+            method="POST"
+            onsubmit="return confirm('¿Seguro que querés eliminar a <%= hero.nombreSuperHeroe %>?');"
+          >
+            <button type="submit" class="btn-eliminar">
+              Eliminar
+            </button>
+          </form>
+
+        </div>
+
+      </li>
+    <% }) %>
+  </ul>
+
+</section>
